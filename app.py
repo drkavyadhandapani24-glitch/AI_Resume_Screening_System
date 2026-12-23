@@ -97,12 +97,17 @@ if st.button("Screen Resumes"):
                     skill for skill in job_skills
                     if skill in resume_skills
                 ]
+                missing_skills=[
+                    skill for skill in job_skills
+                    if skill not in resume_skills
+                ]
 
                 results.append({
                     "Candidate": file.name,
                     "Matching Score (%)": round(score, 2),
                     "Resume Skills": ", ".join(resume_skills),
-                    "Matched Skills": ", ".join(matched_skills)
+                    "Matched Skills": ", ".join(matched_skills),
+                    "Missing Skills":",".join(missing_skills)
                 })
 
             except Exception as e:
